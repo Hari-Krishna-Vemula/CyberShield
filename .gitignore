@@ -1,0 +1,37 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+venv_dnn/
+.venv/
+
+# Datasets - keep locally
+datasets/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+
+# Frontend build output
+frontend/dist/
+dist/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Sensitive keys and certificates
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+Thumbs.db
