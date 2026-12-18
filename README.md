@@ -173,18 +173,16 @@ Never commit your actual `.env` file.
 
 
 ```bash
-
-python -m uvicorn backend.main:app --reload --port 8001
-
+python -m backend
 ```
-
-
 
 API documentation:
 
-
-
 http://127.0.0.1:8001/docs
+
+The project launcher starts the backend on port `8001`. If you start Uvicorn
+directly instead, include `--port 8001`; Uvicorn otherwise defaults to port
+`8000`.
 
 
 

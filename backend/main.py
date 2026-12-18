@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy import text
 from fastapi.middleware.cors import CORSMiddleware
-
+from fastapi import HTTPException
 from slowapi.errors import RateLimitExceeded
 from slowapi import _rate_limit_exceeded_handler
 
@@ -52,8 +52,19 @@ app.add_middleware(
         "http://127.0.0.1:5173",
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=[
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS",
+    ],
+    allow_headers=[
+        "Authorization",
+        "Content-Type",
+        "Accept",
+    ],
 )
 
 
@@ -160,7 +171,7 @@ def database_check():
         }
 
     except Exception:
-        return {
-            "status": "Connection failed",
-            "error": "Unable to connect to the database."
-        }
+        raise HTTPException(
+            status_code=503,
+            detail="Database service is currently unavailable."
+        )
